@@ -9,7 +9,8 @@ type Voice = Pick<SpeechSynthesisVoice, "name" | "lang" | "voiceURI" | "localSer
 /** Nejlepší hlas pro jazyk: správná země, ne robotický, uložený v zařízení. */
 export function bestVoice<V extends Voice>(voices: V[], lang: string): V | undefined {
   const code = (v: V) => v.lang.replace("_", "-").toLowerCase();   // Android píše ro_RO
-  const score = (v: V) => (NOVELTY.test(`${v.name} ${v.voiceURI}`) ? 0 : 4) + (code(v) === REGION[lang]?.toLowerCase() ? 2 : 0) + (v.localService ? 1 : 0);
+  const score = (v: V) => (NOVELTY.test(`${v.name} ${v.voiceURI}`) ? 0 : 4) + (code(v) === REGION[lang]?.toLowerCase() ? 2 : 0) + (v.localService ? 1 : 0)
+    + (/premium|enhanced|natural|neural/i.test(v.name) ? 3 : 0);
   return voices.filter(v => code(v).split("-")[0] === lang).sort((x, y) => score(y) - score(x))[0];
 }
 
@@ -24,14 +25,23 @@ export const hasVoice = (lang: string) => !!synth && !!bestVoice(synth.getVoices
 voiceCount();   // první dotaz hlasy teprve začne načítat
 
 let current: SpeechSynthesisUtterance | null = null;   // odkaz brání tomu, aby prohlížeč slovo zahodil uprostřed čtení
+let cancelWait = () => {};
 export function speak(text: string, lang: string) {
-  const voice = synth && bestVoice(synth.getVoices(), lang);
-  if (!synth || !voice) return;
-  synth.cancel();
+  if (!synth) return;
+  stopSpeaking();
+  // Hlasy se načítají se zpožděním: první slovo na ně počká.
+  if (!voiceCount()) {
+    const off = onVoices(() => { if (voiceCount()) speak(text, lang); });
+    const timer = setTimeout(off, 3000);
+    cancelWait = () => { off(); clearTimeout(timer); };
+    return;
+  }
+  const voice = bestVoice(synth.getVoices(), lang);
+  if (!voice) return;
   current = new SpeechSynthesisUtterance(text);
   current.voice = voice;
   current.lang = voice.lang.replace("_", "-");
   current.rate = 0.9;
   synth.speak(current);
 }
-export const stopSpeaking = () => synth?.cancel();
+export function stopSpeaking() { cancelWait(); synth?.cancel(); }

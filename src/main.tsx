@@ -4,8 +4,10 @@ import { TolgeeProvider } from "@tolgee/react";
 import { App } from "./App";
 import { loadConfig } from "./config";
 import { createTolgee } from "./tolgee";
+import { watchUpdates } from "./update";
 import "./style.css";
 
+watchUpdates();
 const config = loadConfig();
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

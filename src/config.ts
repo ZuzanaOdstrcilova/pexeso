@@ -4,7 +4,7 @@ import { LANGS, LEVELS, topicsFor, type Level } from "./content";
 export type Config = { topic: string; a: string; b: string; level: Level; sound: boolean };
 
 const KEY = "pexeso";
-const DEFAULTS: Config = { topic: "slovesa", a: "cs", b: "en", level: "medium", sound: false };
+const DEFAULTS: Config = { topic: "slovesa", a: "cs", b: "en", level: "medium", sound: true };
 
 /** Opraví volby, které už nejsou v nabídce (smazaný jazyk nebo téma). */
 export function valid(cfg: Partial<Config>): Config {
@@ -15,7 +15,7 @@ export function valid(cfg: Partial<Config>): Config {
     ...langs,
     topic: topics.includes(topic) ? topic : topics[0],
     level: LEVELS.includes(level) ? level : DEFAULTS.level,
-    sound: sound === true,
+    sound: sound !== false,
   };
 }
 

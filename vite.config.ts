@@ -6,11 +6,11 @@ export default defineConfig({
   base: "./",   // funguje na localhostu i na github.io/pexeso/
   plugins: [
     react(),
-    // Instalace na plochu a hraní bez internetu. Nová verze se použije při dalším otevření, rozehranou hru nepřeruší.
+    // Instalace na plochu a hraní bez internetu. Nová verze se převezme hned po stažení; stránku obnovuje src/update.ts.
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: "script-defer",
-      workbox: { globPatterns: ["**/*.{js,css,html,png,webp}"] },
+      workbox: { skipWaiting: true, clientsClaim: true, globPatterns: ["**/*.{js,css,html,png,webp}"] },
       manifest: {
         name: "Jazykové pexeso",
         short_name: "Pexeso",
