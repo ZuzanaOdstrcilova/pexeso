@@ -29,6 +29,12 @@ test.each(LANGS)("%s: slovo se v tématu neopakuje, jinak by dvojice nebyla jedn
 test("výslovnost", () => {
   expect(pronounce("câine", "ro")).toBe("kyjne");
   expect(pronounce("la mantequilla", "es")).toBe("la mantekija");
+  expect(pronounce("el perro", "es")).toBe("el perro");
+  expect(pronounce("ida y vuelta", "es")).toBe("ida i buelta");
+  expect(pronounce("el pingüino", "es")).toBe("el pinguino");
+  expect(pronounce("găină", "ro")).toBe("gəinə");
+  expect(pronounce("frontieră", "ro")).toBe("frontyjerə");
+  expect(pronounce("fier de călcat", "ro")).toBe("fjer de kəlkat");
   expect(pronounce("butter", "en")).toBe("");
   expect(pronounce("pes", "cs")).toBe("");
 });

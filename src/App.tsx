@@ -7,6 +7,7 @@ import { GameScreen } from "./components/GameScreen";
 import { Hero } from "./components/Picture";
 import { SettingsDialog } from "./components/SettingsDialog";
 import { SettingsForm } from "./components/SettingsForm";
+import { speak, stopSpeaking } from "./speech";
 
 const WAIT = 1800;      // jak dlouho (ms) zůstane špatná dvojice odkrytá
 const FINISH = 1200;    // za jak dlouho po poslední dvojici se ukáže konec hry
@@ -35,6 +36,23 @@ export function App({ initial }: { initial: Config }) {
     saveConfig(draft);
     start(draft);
   }
+  // Čtení nahlas platí hned, i pro rozehranou hru; ostatní volby až po rozdání.
+  function change(next: Config) {
+    setDraft(next);
+    if (next.sound === draft.sound) return;
+    if (!next.sound) stopSpeaking();
+    const playing = { ...config, sound: next.sound };
+    setConfig(playing);
+    saveConfig(playing);
+  }
+  function turn(index: number) {
+    if (!game) return;
+    const card = game.cards[index];
+    const after = flip(game, index);
+    // Přečte otočenou kartu; klepnutí na nalezenou dvojici ji zopakuje.
+    if (config.sound && (after.open.includes(index) || after.matched.includes(card.pair))) speak(card.text, config[card.side]);
+    setGame(after);
+  }
   function openSettings() {
     setDraft(config);
     setDialog("settings");
@@ -59,14 +77,14 @@ export function App({ initial }: { initial: Config }) {
   if (!game) return (
     <main id="setup">
       <div className="intro"><h1>{title}</h1><Hero /></div>
-      <SettingsForm value={draft} onChange={setDraft} onSubmit={submit} />
+      <SettingsForm value={draft} onChange={change} onSubmit={submit} />
     </main>
   );
   return <>
     <GameScreen key={game.id} game={game} config={config}
-      onFlip={i => setGame(g => g && flip(g, i))} onShuffle={() => start(config)} onSettings={openSettings} />
+      onFlip={turn} onShuffle={() => start(config)} onSettings={openSettings} />
     {dialog === "settings" && <SettingsDialog onClose={() => setDialog(null)}>
-      <SettingsForm value={draft} onChange={setDraft} onSubmit={submit} />
+      <SettingsForm value={draft} onChange={change} onSubmit={submit} />
     </SettingsDialog>}
     {dialog === "end" && <EndDialog game={game} lang={config.b}
       onClose={() => setDialog(d => d === "end" ? null : d)} onSettings={openSettings} onAgain={() => start(config)} />}

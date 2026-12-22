@@ -1,7 +1,8 @@
-import type { ReactNode } from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { useTranslate } from "@tolgee/react";
 import { withLang, type Config } from "../config";
 import { LANGS, LEVELS, topicsFor } from "../content";
+import { hasVoice, onVoices, voiceCount } from "../speech";
 import { Flag } from "./Flag";
 import { Picture } from "./Picture";
 
@@ -19,6 +20,8 @@ function Pick({ name, checked, onPick, icon, children }: { name: string; checked
 
 export function SettingsForm({ value, onChange, onSubmit }: Props) {
   const { t } = useTranslate();
+  const voices = useSyncExternalStore(onVoices, voiceCount);   // hlasy se načítají se zpožděním
+  const missing = value.sound && voices > 0 ? [value.a, value.b].filter(id => !hasVoice(id)) : [];
   const language = (side: "a" | "b", label: string) => (
     <label className={`lang ${side}`}>
       <span>{label}</span>
@@ -43,6 +46,13 @@ export function SettingsForm({ value, onChange, onSubmit }: Props) {
             {LEVELS.map(level => <Pick key={level} name="level" checked={value.level === level} onPick={() => onChange({ ...value, level })}>{t(`ui.level.${level}`)}</Pick>)}
           </div>
         </fieldset>
+        <div className="reading">
+          <label className="switch">
+            <span>{t("ui.setup.sound")}</span>
+            <input type="checkbox" role="switch" checked={value.sound} onChange={e => onChange({ ...value, sound: e.target.checked })} />
+          </label>
+          {missing.length > 0 && <p role="status">{t("ui.setup.missing_voice", { language: missing.map(id => t(`ui.language.${id}`)).join(", ") })}</p>}
+        </div>
         <fieldset aria-label={t("ui.setup.topic")}>
           <div className="tiles">
             {topicsFor(value.a, value.b).map(topic => (
