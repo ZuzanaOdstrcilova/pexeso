@@ -41,6 +41,6 @@ test("po všech dvojicích je konec", () => {
 });
 
 test("neplatné uložené volby se opraví, stejný jazyk se prohodí", () => {
-  expect(valid({ a: "de", b: "cs", topic: "nic", level: "x" as never })).toEqual({ a: "cs", b: "en", topic: "slovesa", level: "medium", sound: true });
+  expect(valid({ a: "de", b: "cs", topic: "nic", level: "x" as never })).toEqual({ a: "cs", b: "en", topic: "slovesa", level: "medium" });
   expect(withLang(config, "a", "es")).toMatchObject({ a: "es", b: "cs" });
 });

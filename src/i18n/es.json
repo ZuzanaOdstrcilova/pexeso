@@ -23,8 +23,6 @@
   "ui.setup.languages": "Idiomas",
   "ui.setup.learning": "Aprendo",
   "ui.setup.level": "Dificultad de las palabras",
-  "ui.setup.missing_voice": "Falta la voz en este dispositivo: {language}",
-  "ui.setup.sound": "Leer las palabras en voz alta",
   "ui.setup.topic": "Tema",
   "ui.title": "Parejas de idiomas",
   "ui.topic.cestovani": "Viajes",
