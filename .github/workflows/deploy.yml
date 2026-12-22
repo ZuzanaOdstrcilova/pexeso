@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   # Ruční spuštění (Actions → Zveřejnit hru → Run workflow) nejdřív stáhne texty z Tolgee.
-  # Potřebuje tajný klíč TOLGEE_API_KEY v Settings → Secrets and variables → Actions.
+  # Potřebuje tajný klíč PEXESO_API v Settings → Secrets and variables → Actions.
   workflow_dispatch:
 
 permissions:
@@ -37,7 +37,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         run: npm run pull
         env:
-          TOLGEE_API_KEY: ${{ secrets.TOLGEE_API_KEY }}
+          TOLGEE_API_KEY: ${{ secrets.PEXESO_API }}
       - run: npm test
       - run: npm run build
       - name: Uložit stažené texty
