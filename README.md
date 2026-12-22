@@ -33,4 +33,4 @@ Přidávají se v Tolgee, základní jazyk je čeština.
 Do hry se dostanou takhle:
 
 - na počítači: `npm run pull` (klíč v souboru `.env`, vzor je `.env.example`), pak nahrát na GitHub
-- na GitHubu: Actions → Zveřejnit hru → Run workflow (klíč v tajném nastavení `TOLGEE_API_KEY`)
+- na GitHubu: Actions → Zveřejnit hru → Run workflow (klíč v tajném nastavení `TOLGEE_API_KEY` nebo `PEXESO_API`)
