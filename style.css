@@ -1,0 +1,156 @@
+/* Vzhled: krémový papír, sytě přecházející barvy a jemné zrno podle obrázků témat (img/). */
+:root {
+  --bg: #faf6ea; --tint: #f0e8d6; --tint-hover: #e8dec7; --ink: #1f2f45; --soft: #5a6475; --line: #e4dac4;
+  --accent: #6d4594; --action: linear-gradient(100deg, #c93f5c, #8a4193 60%, #5b4a9c);
+  --a: #26697c; --a-tint: #cfe6e3; --a-back: linear-gradient(150deg, #8accc0, #4f93ab 55%, #4c6299);   /* znám */
+  --b: #b23a45; --b-tint: #fbdcc4; --b-back: linear-gradient(150deg, #fbcf7c, #f0906a 50%, #d2577f);   /* učím se */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 -.22'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 17px/1.45 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; }
+button, select, input { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.scene { display: block; width: 100%; height: auto; border-radius: 9% / 10.4%; }
+
+button, select, input[type=text] { min-height: 46px; border: 0; border-radius: 12px; background: var(--tint); padding: 8px 16px; }
+button:hover, select:hover { background: var(--tint-hover); }
+.primary, .primary:hover { background: var(--action); color: #fff; font-weight: 600; }
+.primary:hover { filter: brightness(1.08); }
+
+/* Výběr hry */
+#setup { max-width: 860px; margin: 0 auto; padding: 14px 28px 32px; }
+/* Tři obrázky rozložené jako karty v ruce */
+.hero { display: flex; justify-content: center; padding: 14px 0 18px; }
+.hero .scene { width: 36%; box-shadow: 0 0 0 4px var(--bg); }
+.hero .scene:first-child { transform: translate(14%, 7%) rotate(-7deg); }
+.hero .scene:nth-child(2) { z-index: 1; }
+.hero .scene:last-child { transform: translate(-14%, 7%) rotate(7deg); }
+.intro { display: grid; grid-template-columns: 1fr 390px; align-items: center; gap: 24px; margin-bottom: 10px; }
+h1 { font-size: clamp(38px, 6.4vw, 60px); font-weight: 700; line-height: 1.02; margin: 0; letter-spacing: -.03em; }
+fieldset { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }
+legend { font-weight: 600; padding: 0; margin-bottom: 10px; }
+.pick { position: relative; display: grid; place-items: center; min-height: 46px; padding: 8px;
+  background: var(--tint); border-radius: 12px; cursor: pointer; text-align: center; }
+.pick:hover { background: var(--tint-hover); }
+.pick input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.pick:has(:checked) { background: var(--accent); color: #fff; font-weight: 600; }
+.pick:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 14px; padding: 7px 0; }
+.tiles .pick { background: none; padding: 0; border-radius: 16px; gap: 6px; align-content: start; }
+.tiles .pick:has(:checked) { color: var(--accent); }
+.tiles .pick:has(:checked) .scene { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6.5px var(--accent); }
+@media (hover: hover) { .tiles .scene { transition: transform .2s; } .tiles .pick:hover .scene { transform: translateY(-3px); } }
+.icon { width: 100%; font-size: 46px; }
+
+.langs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+.lang { position: relative; min-width: 0; }
+.lang > span { display: block; font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.lang.a > span { color: var(--a); } .lang.b > span { color: var(--b); }
+.lang i { position: absolute; left: 14px; bottom: 13px; pointer-events: none; }
+.lang i .flag { width: 36px; }
+.lang select { width: 100%; min-height: 50px; padding: 8px 30px 8px 62px; -webkit-appearance: none; appearance: none;
+  background: var(--a-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231f2f45' stroke-width='2'/%3E%3C/svg%3E") right 14px center no-repeat; }
+.lang.b select { background-color: var(--b-tint); }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+#form > .primary { width: 100%; min-height: 56px; font-size: 19px; }
+
+/* Hra */
+#game { max-width: 960px; margin: 0 auto; padding: 14px 20px 28px; }
+/* Pruh nad kartami: obrázek tématu se vlevo rozpíjí do barvy. */
+header { display: flex; align-items: center; gap: 8px; height: 88px; padding-right: 16px; overflow: hidden; border-radius: 20px;
+  background: var(--grain), linear-gradient(100deg, #c93f5c, #8a4193 55%, #4c4a97); color: #fff; }
+header button, header button:hover { flex: none; width: 48px; min-height: 48px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: rgb(255 255 255 / .2); }
+header button:hover { background: rgb(255 255 255 / .34); }
+header button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+#points { flex: none; display: flex; align-items: center; gap: 5px; margin: 0 6px 0 0; font-size: 24px; font-variant-numeric: tabular-nums; }
+#points svg { flex: none; }
+#points.bump { animation: bump .35s; }
+@keyframes bump { 40% { transform: scale(1.25); } }
+#summary { flex: 1; align-self: stretch; display: flex; align-items: center; gap: 14px; margin: 0; min-width: 0;
+  font-size: 32px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance; }
+#summary .scene { flex: none; width: 126px; height: 100%; object-fit: cover; object-position: 50% 35%; border-radius: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent); mask-image: linear-gradient(90deg, #000 62%, transparent); }
+#hint { margin: 10px 0; min-height: 1.45em; color: var(--soft); text-align: center; }
+
+/* Karty jsou čtverce: šířku plochy omezuje výška okna, aby se vešly všechny řady. */
+#board { --top: 172px; --gap: 10px; display: grid; gap: var(--gap); grid-template-columns: repeat(var(--cols), 1fr); margin: 0 auto;
+  max-width: calc(var(--cols) * max(72px, (100dvh - var(--top)) / var(--rows)) - var(--gap)); }
+.card { container-type: size; perspective: 900px; position: relative; width: 100%; aspect-ratio: 1; min-height: 0; padding: 0; border-radius: 16px; background: none; }
+.card:hover { background: none; }
+.card.a { --side: var(--a); --side-back: var(--a-back); } .card.b { --side: var(--b); --side-back: var(--b-back); }
+.inner, .back, .face { position: absolute; inset: 0; border-radius: 16px; }
+.inner { transform-style: preserve-3d; transition: transform .4s cubic-bezier(.3, .8, .3, 1); }
+.card.up .inner { transform: rotateY(180deg); }
+.face { align-content: center; gap: 4px; }
+.back, .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; display: grid; place-items: center; }
+.back { background: var(--grain), var(--side-back); }
+.flag { display: block; border-radius: 5px; }
+.back .flag { width: min(58cqw, 72cqh, 104px); border-radius: 8px; }
+@media (hover: hover) { .card:not(.up):hover .inner { transform: translateY(-4px); } }
+
+.face { transform: rotateY(180deg); background: #fff; box-shadow: inset 0 0 0 2.5px var(--side); padding: 5px; }
+.word { text-align: center; font-weight: 600; line-height: 1.12; font-size: clamp(9px, calc((100cqw - 18px) / var(--len) * 1.5), 27px); }
+@container (max-width: 115px) { .word { font: 600 clamp(10px, calc((100cqw - 14px) / var(--len) * 2), 23px)/1.1 "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", sans-serif; } }
+.sound { color: var(--soft); text-align: center; line-height: 1.15; overflow-wrap: anywhere; }
+.face .sound { font-size: clamp(8px, calc((100cqw - 14px) / (var(--sound-len) + 2) * 1.75), 17px); }
+#recap .sound { display: block; font-size: 15px; text-align: left; }
+@container (max-width: 115px) { .spoken .word { font-size: clamp(10px, calc((100cqw - 14px) / var(--len) * 1.75), 18px); } .face .sound { font-size: clamp(8px, calc((100cqw - 12px) / (var(--sound-len) + 2) * 1.7), 13px); } .face { gap: 2px; } }
+.card.done { cursor: default; }
+.card.done .face { background: linear-gradient(150deg, #fdeebd, #f9d5c4); box-shadow: none; }
+.card.no { animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* Nastavení nad hrou: nadpis a tlačítko drží na místě, posouvají se jen volby. */
+#settings { width: min(820px, calc(100vw - 24px)); padding: 0; overflow: hidden; }
+#settings[open] { display: flex; flex-direction: column; }
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 16px 16px 10px 24px; }
+#settings h2 { font-size: 26px; text-align: left; }
+#closeSettings { width: 46px; padding: 0; display: grid; place-items: center; }
+#settings form { display: flex; flex-direction: column; min-height: 0; }
+#settings .fields { overflow: auto; padding: 4px 24px 0; }
+#settings form > .primary { width: auto; margin: 12px 24px 20px; flex: none; }
+
+/* Konec */
+dialog { width: min(500px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border: 0; border-radius: 24px; padding: 20px 28px 28px; background: var(--bg); color: var(--ink); }
+dialog::backdrop { background: rgb(45 32 72 / .55); }
+#endArt .scene { width: 170px; margin: 0 auto 12px; }
+dialog h2 { margin: 0; font-size: clamp(26px, 7vw, 34px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
+#endText { margin: 6px 0 14px; text-align: center; color: var(--soft); overflow-wrap: anywhere; }
+#recap { list-style: none; margin: 0 0 20px; padding: 0; max-height: 34dvh; overflow: auto; }
+#recap li { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; min-height: 44px; }
+#recap li + li { border-top: 1px solid var(--line); }
+#recap b { color: var(--b); font-weight: 600; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.actions button { padding: 8px 6px; }
+
+@media (max-width: 640px) {
+  #setup { padding: 12px 16px 32px; }
+  .intro { grid-template-columns: 1fr; gap: 8px; }
+  .intro .hero { order: -1; width: 270px; margin: 0 auto; padding: 8px 0 14px; }
+  h1 { font-size: 38px; text-align: center; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 12px; }
+  .lang i { left: 10px; bottom: 15px; } .lang i .flag { width: 30px; }
+  .lang select { padding: 8px 24px 8px 48px; font-size: 16px; background-position: right 9px center; }
+  #game { padding: 8px 12px 20px; }
+  header { height: 76px; padding-right: 10px; gap: 6px; border-radius: 18px; }
+  header button, header button:hover { width: 42px; min-height: 42px; }
+  #points { font-size: 20px; gap: 3px; margin-right: 2px; } #points svg { width: 19px; }
+  #summary { gap: 4px; font-size: 20px; }
+  #summary .scene { width: 88px; }
+  #hint { font-size: 15px; }
+  #board { --top: 156px; --gap: 7px; }
+  .card, .inner, .back, .face { border-radius: 13px; }
+  #end { padding: 16px 20px 20px; }
+  .bar { padding: 10px 10px 6px 16px; }
+  #settings .fields { padding: 4px 12px 0; }
+  #settings { width: calc(100vw - 16px); }
+  #settings .lang i { left: 8px; } #settings .lang i .flag { width: 27px; }
+  #settings .lang select { padding: 8px 20px 8px 41px; background-position: right 7px center; }
+  #settings form > .primary { margin: 10px 12px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .inner { transition: none; } .card.no, #points.bump { animation: none; } }
