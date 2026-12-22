@@ -43,6 +43,12 @@ export function SettingsForm({ value, onChange, onSubmit }: Props) {
             {LEVELS.map(level => <Pick key={level} name="level" checked={value.level === level} onPick={() => onChange({ ...value, level })}>{t(`ui.level.${level}`)}</Pick>)}
           </div>
         </fieldset>
+        <div className="reading">
+          <label className="switch">
+            <span>{t("ui.setup.sound")}</span>
+            <input type="checkbox" role="switch" checked={value.sound} onChange={e => onChange({ ...value, sound: e.target.checked })} />
+          </label>
+        </div>
         <fieldset aria-label={t("ui.setup.topic")}>
           <div className="tiles">
             {topicsFor(value.a, value.b).map(topic => (

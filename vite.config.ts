@@ -10,7 +10,9 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: "script-defer",
-      workbox: { skipWaiting: true, clientsClaim: true, globPatterns: ["**/*.{js,css,html,png,webp}"] },
+      workbox: { skipWaiting: true, clientsClaim: true, globPatterns: ["**/*.{js,css,html,png,webp}"],
+        // Nahrávky se neukládají všechny dopředu (26 MB), jen ty, které už se jednou načetly.
+        runtimeCaching: [{ urlPattern: /\/audio\/.+\.m4a$/, handler: "CacheFirst", options: { cacheName: "audio", cacheableResponse: { statuses: [200] } } }] },
       manifest: {
         name: "Jazykové pexeso",
         short_name: "Pexeso",

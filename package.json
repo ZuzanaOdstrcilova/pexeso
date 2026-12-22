@@ -8,6 +8,7 @@
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "audio": "node --env-file-if-exists=.env --experimental-strip-types --no-warnings scripts/audio.ts",
     "pull": "node --env-file-if-exists=.env node_modules/@tolgee/cli/dist/cli.js pull"
   },
   "dependencies": {

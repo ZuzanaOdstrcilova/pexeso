@@ -17,6 +17,7 @@ Hra běží na http://localhost:8347. `npm test` zkontroluje pravidla a texty, `
 
 - `src/i18n/`: texty a slova pro každý jazyk. Neupravují se ručně, stahují se z Tolgee.
 - `src/pronunciation.ts`: pravidla výslovnosti pro španělštinu a rumunštinu.
+- `public/audio/`: nahrávky slov, vyrábí je `scripts/audio.ts`.
 - `src/img/`: obrázky témat, `<téma>.webp`.
 - `src/content.ts`: skládá z textů nabídku jazyků, témat a slov.
 - `src/game.ts`: pravidla hry.
@@ -34,3 +35,7 @@ Do hry se dostanou takhle:
 
 - na počítači: `npm run pull` (klíč v souboru `.env`, vzor je `.env.example`), pak nahrát na GitHub
 - na GitHubu: Actions → Zveřejnit hru → Run workflow (klíč v tajném nastavení `TOLGEE_API_KEY` nebo `PEXESO_API`)
+
+## Nahrávky slov
+
+Po přidání nebo změně slov spusť na Macu `npm run audio` (klíč `GEMINI_API_KEY` v souboru `.env`) a nahrávky nahraj na GitHub. Namluví se jen chybějící slova. Slovo bez nahrávky hra jen nepřečte. Zveřejnění přes Run workflow nahrávky nevyrábí.
