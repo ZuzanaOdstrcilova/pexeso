@@ -8,13 +8,13 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-[hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); color: var(--ink);
   font: 17px/1.45 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; }
 button, select, input { font: inherit; color: inherit; }
 button, select { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .scene { display: block; width: 100%; height: auto; border-radius: 9% / 10.4%; }
+.scene.empty { aspect-ratio: 234 / 203; background: var(--grain), var(--b-back); }
 
 button, select, input[type=text] { min-height: 46px; border: 0; border-radius: 12px; background: var(--tint); padding: 8px 16px; }
 button:hover, select:hover { background: var(--tint-hover); }
@@ -78,7 +78,7 @@ header button:focus-visible { outline-color: #fff; outline-offset: -4px; }
 #hint { margin: 10px 0; min-height: 1.45em; color: var(--soft); text-align: center; }
 
 /* Karty jsou čtverce: šířku plochy omezuje výška okna, aby se vešly všechny řady. */
-#board { --top: 172px; --gap: 10px; display: grid; gap: var(--gap); grid-template-columns: repeat(var(--cols), 1fr); margin: 0 auto;
+#board { --cols: 6; --rows: 4; --top: 172px; --gap: 10px; display: grid; gap: var(--gap); grid-template-columns: repeat(var(--cols), 1fr); margin: 0 auto;
   max-width: calc(var(--cols) * max(72px, (100dvh - var(--top)) / var(--rows)) - var(--gap)); }
 .card { container-type: size; perspective: 900px; position: relative; width: 100%; aspect-ratio: 1; min-height: 0; padding: 0; border-radius: 16px; background: none; }
 .card:hover { background: none; }
@@ -90,6 +90,8 @@ header button:focus-visible { outline-color: #fff; outline-offset: -4px; }
 .back, .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; display: grid; place-items: center; }
 .back { background: var(--grain), var(--side-back); }
 .flag { display: block; border-radius: 5px; }
+.flag.code { background: #fff; color: var(--ink); font: 700 14px/24px sans-serif; text-align: center; }
+.back .flag.code { font-size: 22px; line-height: 40px; }
 .back .flag { width: min(58cqw, 72cqh, 104px); border-radius: 8px; }
 @media (hover: hover) { .card:not(.up):hover .inner { transform: translateY(-4px); } }
 
@@ -102,8 +104,6 @@ header button:focus-visible { outline-color: #fff; outline-offset: -4px; }
 @container (max-width: 115px) { .spoken .word { font-size: clamp(10px, calc((100cqw - 14px) / var(--len) * 1.75), 18px); } .face .sound { font-size: clamp(8px, calc((100cqw - 12px) / (var(--sound-len) + 2) * 1.7), 13px); } .face { gap: 2px; } }
 .card.done { cursor: default; }
 .card.done .face { background: linear-gradient(150deg, #fdeebd, #f9d5c4); box-shadow: none; }
-.card.no { animation: shake .3s; }
-@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 
 /* Nastavení nad hrou: nadpis a tlačítko drží na místě, posouvají se jen volby. */
 #settings { width: min(820px, calc(100vw - 24px)); padding: 0; overflow: hidden; }
@@ -127,6 +127,10 @@ dialog h2 { margin: 0; font-size: clamp(26px, 7vw, 34px); font-weight: 700; line
 #recap b { color: var(--b); font-weight: 600; }
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .actions button { padding: 8px 6px; }
+
+/* 24 karet: naležato na telefonu 8 v řadě, na úzkém nebo vysokém okně 4, jinak 6. */
+@media (max-height: 500px) { #board { --cols: 8; --rows: 3; } }
+@media (max-width: 640px), (orientation: portrait) { #board { --cols: 4; --rows: 6; } }
 
 @media (max-width: 640px) {
   #setup { padding: 12px 16px 32px; }
@@ -153,4 +157,4 @@ dialog h2 { margin: 0; font-size: clamp(26px, 7vw, 34px); font-weight: 700; line
   #settings .lang select { padding: 8px 20px 8px 41px; background-position: right 7px center; }
   #settings form > .primary { margin: 10px 12px 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .inner { transition: none; } .card.no, #points.bump { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .inner { transition: none; } #points.bump { animation: none; } }
